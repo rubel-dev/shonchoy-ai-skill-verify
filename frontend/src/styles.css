@@ -1,0 +1,63 @@
+ /* Import fonts first */
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS variables - now also available in Tailwind config */
+:root {
+  --primary: #2E8B57;
+  --primary-dark: #1F6B41;
+  --accent: #FF6B35;
+  --bg-light: #F8FAFC;
+  --text-dark: #1E293B;
+}
+
+/* Global resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0fed7a 0%, #e0f2fe 100%);
+  min-height: 100vh;
+}
+
+/* Custom component classes */
+@layer components {
+  .bangla-font {
+    font-family: 'Tiro Bangla', serif;
+  }
+
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .progress-ring {
+    transition: stroke-dashoffset 0.5s ease-in-out;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+/* Keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
